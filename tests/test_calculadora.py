@@ -17,3 +17,10 @@ def test_monto_valido_bajo_no_genera_bonificacion():
     resultado = calcular_recarga(5000)
     assert resultado["bono_porcentaje"] == 0
     assert resultado["valor_final"] == 5000
+
+
+def test_bonificacion_diez_porciento_desde_diez_mil():
+    resultado = calcular_recarga(10000)
+    assert resultado["bono_porcentaje"] == 10
+    assert resultado["valor_bono"] == 1000
+    assert resultado["valor_final"] == 11000
