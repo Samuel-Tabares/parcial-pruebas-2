@@ -26,7 +26,6 @@ def calcular_recarga(monto, es_premium=False):
     bono = _bono_por_monto(monto)
     if es_premium:
         bono += 5
-    print("bono total:", bono)
     valor_bono = monto * bono // 100
     return {
         "monto": monto,
