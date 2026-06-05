@@ -24,7 +24,7 @@ def calcular_recarga(monto, es_premium=False):
             f"el monto debe estar entre {MONTO_MINIMO} y {MONTO_MAXIMO}"
         )
     bono = _bono_por_monto(monto)
-    if es_premium:
+    if es_premium and bono > 0:
         bono += 5
     valor_bono = monto * bono // 100
     return {
