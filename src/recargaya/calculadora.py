@@ -1,9 +1,21 @@
 MONTO_MINIMO = 1000
 MONTO_MAXIMO = 50000
 
+TRAMOS_BONIFICACION = (
+    (30000, 25),
+    (10000, 10),
+)
+
 
 class MontoFueraDeRango(ValueError):
     pass
+
+
+def _bono_por_monto(monto):
+    for umbral, porcentaje in TRAMOS_BONIFICACION:
+        if monto >= umbral:
+            return porcentaje
+    return 0
 
 
 def calcular_recarga(monto):
@@ -11,12 +23,7 @@ def calcular_recarga(monto):
         raise MontoFueraDeRango(
             f"el monto debe estar entre {MONTO_MINIMO} y {MONTO_MAXIMO}"
         )
-    if monto >= 30000:
-        bono = 25
-    elif monto >= 10000:
-        bono = 10
-    else:
-        bono = 0
+    bono = _bono_por_monto(monto)
     valor_bono = monto * bono // 100
     return {
         "monto": monto,
