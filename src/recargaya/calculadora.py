@@ -11,3 +11,9 @@ def calcular_recarga(monto):
         raise MontoFueraDeRango(
             f"el monto debe estar entre {MONTO_MINIMO} y {MONTO_MAXIMO}"
         )
+    return {
+        "monto": monto,
+        "bono_porcentaje": 0,
+        "valor_bono": 0,
+        "valor_final": monto,
+    }
