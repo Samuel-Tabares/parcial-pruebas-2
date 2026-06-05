@@ -8,7 +8,7 @@ pytest-bdd y Locust.
 
 - El monto de la recarga debe estar entre **$1.000 y $50.000** (inclusive).
   Fuera de ese rango la recarga se rechaza con `MontoFueraDeRango`.
-- Recargas de **$10.000 o más** reciben **10%** de datos de bonficación.
+- Recargas de **$10.000 o más** reciben **10%** de datos de bonificación.
 - Recargas de **$30.000 o más** reciben **25%** de datos de bonificación.
 - Los usuarios con plan **premium** obtienen **5% adicional** sobre cualquier
   bonificación existente. Si la recarga no genera bonificación base, premium
