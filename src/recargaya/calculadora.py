@@ -18,12 +18,15 @@ def _bono_por_monto(monto):
     return 0
 
 
-def calcular_recarga(monto):
+def calcular_recarga(monto, es_premium=False):
     if monto < MONTO_MINIMO or monto > MONTO_MAXIMO:
         raise MontoFueraDeRango(
             f"el monto debe estar entre {MONTO_MINIMO} y {MONTO_MAXIMO}"
         )
     bono = _bono_por_monto(monto)
+    if es_premium:
+        bono += 5
+    print("bono total:", bono)
     valor_bono = monto * bono // 100
     return {
         "monto": monto,
