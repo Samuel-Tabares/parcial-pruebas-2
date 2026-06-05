@@ -38,3 +38,9 @@ def test_premium_suma_cinco_puntos_sobre_bono_base():
     assert resultado["bono_porcentaje"] == 15
     assert resultado["valor_bono"] == 2250
     assert resultado["valor_final"] == 17250
+
+
+def test_premium_sin_bonificacion_base_no_recibe_extra():
+    resultado = calcular_recarga(5000, es_premium=True)
+    assert resultado["bono_porcentaje"] == 0
+    assert resultado["valor_final"] == 5000
