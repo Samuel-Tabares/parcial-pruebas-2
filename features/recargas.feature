@@ -1,40 +1,40 @@
 # language: es
-Caracteristica: Calculo del valor final de recargas de celular
+Característica: Cálculo del valor final de recargas de celular
   Como operador de RecargaYa SAS
-  Quiero validar el monto y aplicar las reglas de bonificacion
+  Quiero validar el monto y aplicar las reglas de bonificación
   Para entregar el valor final correcto al cliente
 
-  Escenario: Rechazo de recarga por debajo del minimo
+  Escenario: Rechazo de recarga por debajo del mínimo
     Dado un monto de 500 pesos
     Cuando se procesa la recarga
     Entonces la recarga es rechazada
 
-  Escenario: Rechazo de recarga por encima del maximo
+  Escenario: Rechazo de recarga por encima del máximo
     Dado un monto de 60000 pesos
     Cuando se procesa la recarga
     Entonces la recarga es rechazada
 
-  Escenario: Recarga sin bonificacion para monto valido bajo
+  Escenario: Recarga sin bonificación para monto válido bajo
     Dado un monto de 5000 pesos
     Cuando se procesa la recarga
     Entonces la bonificacion aplicada es 0 por ciento
     Y el valor final es 5000 pesos
 
-  Escenario: Usuario premium con bonificacion base recibe 5 puntos adicionales
+  Escenario: Usuario premium con bonificación base recibe 5 puntos adicionales
     Dado un monto de 15000 pesos
     Y el usuario es premium
     Cuando se procesa la recarga
     Entonces la bonificacion aplicada es 15 por ciento
     Y el valor final es 17250 pesos
 
-  Escenario: Usuario premium sin bonificacion base no recibe extra
+  Escenario: Usuario premium sin bonificación base no recibe extra
     Dado un monto de 5000 pesos
     Y el usuario es premium
     Cuando se procesa la recarga
     Entonces la bonificacion aplicada es 0 por ciento
     Y el valor final es 5000 pesos
 
-  Esquema del escenario: Bonificacion segun el tramo del monto
+  Esquema del escenario: Bonificación según el tramo del monto
     Dado un monto de <monto> pesos
     Cuando se procesa la recarga
     Entonces la bonificacion aplicada es <bono> por ciento
